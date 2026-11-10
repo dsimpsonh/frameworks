@@ -6,6 +6,7 @@ frameworks.json entries. Uses the v2 library CSS from pages/lib_pages.py so it m
 import html as H
 import os, sys, json
 from render_canvas import ROOT, SITE, LIB
+from checkout import buy_block
 sys.path.insert(0, os.path.join(ROOT, "pages"))
 from lib_pages import CSS as LIB_CSS, MAIN
 
@@ -89,8 +90,7 @@ def pack_tier(D, slug=None, position="landing"):
     return (f'<div class="tier paid" id="pack"><div class="eyebrow">The paid pack</div><h3>{H.escape(p["name"])}<span class="price">{H.escape(p["price"])} · one-off</span></h3>'
             f'<p>All five canvases, clean and print-ready, with the full walkthrough guides. Buy once, use it in every workshop you ever run.</p>'
             f'<ul class="clean">{inc}</ul>'
-            f'<a class="btn primary" data-umami-event="cta_click" data-umami-event-kind="canvas-pack" data-umami-event-position="{position}" data-umami-event-canvas="{slug or "hub"}" href="{H.escape(p["checkout_url"])}" target="_blank" rel="noopener">Buy the Canvas Pack — {H.escape(p["price"])} →</a>'
-            f'<p class="fine">Secure checkout by Lemon Squeezy. Instant download. VAT handled at checkout. Single-team licence — run it on your company and your clients, don\'t resell it.</p></div>')
+            + buy_block(p, position, slug) + '</div>')
 
 def free_tier(c):
     slug = c["slug"]

@@ -3,7 +3,7 @@
   "pack": {
     "name": "The DSH Canvas Pack",
     "price": "£49",
-    "checkout_url": "https://dsh.lemonsqueezy.com/buy/REPLACE-WITH-PRODUCT-ID",
+    "checkout_url": "",
     "includes": [
       "All five canvases as clean, print-ready A3 PDFs — no watermark",
       "4K PNG of each canvas for Miro, FigJam, Figma and Notion",
@@ -11,7 +11,8 @@
       "Free updates when a canvas gets a new version"
     ],
     "version": "2",
-    "released": "November 2026"
+    "released": "November 2026",
+    "checkout": "Stripe Payment Link (DiSH Creative Ltd, Managed Payments). Paste the https://buy.stripe.com/… link into checkout_url, then run python3 canvases/checkout.py"
   },
   "canvases": [
     {
