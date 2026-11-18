@@ -1,0 +1,22 @@
+# Open Frameworks — Diana Simpson-Hernandez
+
+> Methods and canvases by Diana Simpson-Hernandez (https://dianasimpsonhernandez.com/), published in full and free to run. Author of Design Poiesis, a design methodology for the age of AI.
+
+## Frameworks and canvases
+- [DSH Canvases — five strategy canvases, free to download](https://frameworks.dianasimpsonhernandez.com/canvas/)
+- [Sixty people, one bottleneck — Language Kids World, Houston — AI automations and a product business](https://frameworks.dianasimpsonhernandez.com/case-study-language-kids-world/)
+- [FLYWHEEL — Compounding leverage in AI-native businesses](https://frameworks.dianasimpsonhernandez.com/flywheel/)
+- [LEVER — Align the goal. Expose the friction. Sequence the fix.](https://frameworks.dianasimpsonhernandez.com/lever/)
+- [RECALL — Ask first. Score the corpus. Earn the right to build.](https://frameworks.dianasimpsonhernandez.com/recall/)
+- [The Rediscovery Canvas — A diagnostic for finding your edge after a transition](https://frameworks.dianasimpsonhernandez.com/rediscovery-canvas/)
+- [STAKE — I build it. I run it. You sell it.](https://frameworks.dianasimpsonhernandez.com/stake/)
+- [Vibecoding — Shipping production code with AI as your co-pilot](https://frameworks.dianasimpsonhernandez.com/vibecoding/)
+- [AI Agent Design Canvas — free A3 download](https://frameworks.dianasimpsonhernandez.com/canvas/ai-agent-design-canvas/)
+- [Category Design Canvas — free A3 download](https://frameworks.dianasimpsonhernandez.com/canvas/category-design-canvas/)
+- [Empathy Canvas — free A3 download](https://frameworks.dianasimpsonhernandez.com/canvas/empathy-canvas/)
+- [User Story Evaluation Matrix — free download](https://frameworks.dianasimpsonhernandez.com/canvas/user-story-evaluation-matrix/)
+- [UX Strategy Canvas — free A3 download](https://frameworks.dianasimpsonhernandez.com/canvas/ux-strategy-canvas/)
+
+## Author
+- [Diana Simpson-Hernandez](https://dianasimpsonhernandez.com/)
+- [Design Poiesis](https://dianasimpsonhernandez.com/design-poiesis/)

@@ -16,6 +16,7 @@ import json, os, re, sys, datetime, html as H
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://frameworks.dianasimpsonhernandez.com"
 MAIN = "https://dianasimpsonhernandez.com"
+INDEXNOW_KEY = "af584ff96cb97ee2dbd5de7c7788bf44"   # same key as the main site; served at /<key>.txt
 # Umami Cloud (free). Same Website ID as the main site — one website covers both hosts. Empty = no script emitted.
 UMAMI_WEBSITE_ID = "a98055b4-17b2-4091-b09e-3b3b5b34b4ad"
 ANALYTICS = (f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_WEBSITE_ID}"></script>'
@@ -52,7 +53,7 @@ def page_meta(slug: str, fw: dict | None):
     return m
 
 def jsonld(slug, m, url):
-    person = {"@type": "Person", "name": "Diana Simpson-Hernandez", "url": MAIN + "/", "sameAs": [MAIN + "/", "https://linkedin.com/in/dianasimpson", "https://dianasimpsonhernandez.substack.com", "https://github.com/dsimpsonh"]}
+    person = {"@type": "Person", "@id": MAIN + "/#person", "name": "Diana Simpson-Hernandez", "url": MAIN + "/"}   # same @id as the main site: one entity across hosts
     if slug == "index":
         return {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Open Frameworks", "url": url, "author": person,
                 "isPartOf": {"@type": "WebSite", "name": "Diana Simpson-Hernandez", "url": MAIN + "/"}}
@@ -142,6 +143,14 @@ def build_sitemap(pages):
         urls += f"<url><loc>{loc}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>{'1.0' if slug=='index' else '0.8'}</priority></url>"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /launcher/\nDisallow: /STFC_faq/\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+    open(os.path.join(ROOT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
+    lines = [f"# Open Frameworks — Diana Simpson-Hernandez\n\n> Methods and canvases by Diana Simpson-Hernandez ({MAIN}/), published in full and free to run. Author of Design Poiesis, a design methodology for the age of AI.\n\n## Frameworks and canvases"]
+    for slug, path, fw in pages:
+        m = page_meta(slug, fw)
+        if m.get("noindex") or slug == "index": continue
+        lines.append(f"- [{m.get('title', slug)}]({DOMAIN}/{slug}/)")
+    lines.append(f"\n## Author\n- [Diana Simpson-Hernandez]({MAIN}/)\n- [Design Poiesis]({MAIN}/design-poiesis/)\n")
+    open(os.path.join(ROOT, "llms.txt"), "w").write("\n".join(lines))
 
 OG = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:'Schibsted Grotesk';font-weight:400 900;src:url('data:font/woff2;base64,__SG__') format('woff2')}
