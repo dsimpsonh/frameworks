@@ -359,8 +359,8 @@ code,kbd,pre,samp{font-family:'Martian Mono',ui-monospace,monospace}
       <div class="caps">Take it with you</div>
       <p>Download your canvas as a markdown file, print it as a PDF, or reset to start fresh.</p>
     </div>
-    <button class="btn" id="exportMd">↓ Download (.md)</button>
-    <button class="btn secondary" id="printPdf">Print / Save PDF</button>
+    <button class="btn" id="exportMd" data-gate="rediscovery-canvas-md">↓ Download (.md)</button>
+    <button class="btn secondary" id="printPdf" data-gate="rediscovery-canvas-pdf">Print / Save PDF</button>
     <button class="btn ghost" id="resetAll">Reset</button>
   </section>
 
@@ -981,5 +981,6 @@ if (!Object.keys(state).length){
 
 
 <!--dsh:v5-foot--><footer class="dsh-foot"><div class="dsh-wrap"><div class="eyebrow">Open Frameworks</div><p class="q">Published in full. <b>Free to read, use and cite.</b></p><p>Part of an open library of methods by Diana Simpson-Hernandez, designer, educator and founder, and author of <a href="https://dianasimpsonhernandez.com/design-poiesis/">Design Poiesis</a>. If you use one in teaching or research, <a data-umami-event="email_click" data-umami-event-position="legacy-footer" href="mailto:dianasimpsonhernandez@gmail.com?subject=Rediscovery Canvas">tell me how it went</a>.</p><div class="row"><a href="/">Every framework →</a><a href="https://dianasimpsonhernandez.com/methods/">Methods on the main site →</a><a href="https://dianasimpsonhernandez.com/contact/">Contact →</a></div><div class="base"><span>Rediscovery Canvas · Diana Simpson-Hernandez</span><span>frameworks.dianasimpsonhernandez.com</span></div></div></footer><!--dsh:/v5-foot-->
+<script defer src="/assets/gate.js"></script>
 </body>
 </html>

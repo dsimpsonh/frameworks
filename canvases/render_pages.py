@@ -82,7 +82,7 @@ TOAST_JS = """<script>
 def shell(title, active, body, note):
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{H.escape(title)}</title><link rel="stylesheet" href="/assets/fonts/fonts.css"><style>{LIB_CSS}{EXTRA_CSS}</style></head><body>'
-            f'{nav(active)}{body}{footer(note)}{TOAST_JS}</body></html>')
+            f'{nav(active)}{body}{footer(note)}{TOAST_JS}<script defer src="/assets/gate.js"></script></body></html>')
 
 def pack_tier(D, slug=None, position="landing"):
     p = D["pack"]
@@ -96,9 +96,9 @@ def free_tier(c):
     slug = c["slug"]
     return (f'<div class="tier free"><div class="eyebrow">Free edition</div><h3>Download and run it today<span class="price">£0</span></h3>'
             f'<p>The full canvas at A3 with every prompt, and a two-page quick guide. Watermarked with the DSH mark, otherwise complete.</p>'
-            f'<ul class="clean"><li>{H.escape(c["title"])} — A3 PDF, watermarked</li><li>Quick guide — what it is, when to use it, the box-by-box short version</li><li>No email required</li></ul>'
-            f'<div class="dl"><a class="btn ink" data-umami-event="canvas_download" data-umami-event-canvas="{slug}" data-umami-event-file="canvas" href="/canvas/{slug}/{slug}-canvas.pdf" download>Download the canvas (PDF)</a>'
-            f'<a class="btn line" data-umami-event="canvas_download" data-umami-event-canvas="{slug}" data-umami-event-file="quick-guide" href="/canvas/{slug}/{slug}-quick-guide.pdf" download>Quick guide (PDF)</a></div>'
+            f'<ul class="clean"><li>{H.escape(c["title"])} — A3 PDF, watermarked</li><li>Quick guide — what it is, when to use it, the box-by-box short version</li><li>Just your first name and email</li></ul>'
+            f'<div class="dl"><a class="btn ink" data-gate="{slug}" data-umami-event="canvas_download" data-umami-event-canvas="{slug}" data-umami-event-file="canvas" href="/canvas/{slug}/{slug}-canvas.pdf" download>Download the canvas (PDF)</a>'
+            f'<a class="btn line" data-gate="{slug}" data-umami-event="canvas_download" data-umami-event-canvas="{slug}" data-umami-event-file="quick-guide" href="/canvas/{slug}/{slug}-quick-guide.pdf" download>Quick guide (PDF)</a></div>'
             f'<p class="fine">Print at A3 landscape. Or open the PDF in Miro / FigJam as a board background.</p></div>')
 
 def boxes_for(c):
@@ -124,7 +124,7 @@ def landing_html(c, D):
 <div class="eyebrow">DSH canvas · {H.escape(c["short"])} · v1 · {c["year"]} · {H.escape(c["time"])}</div>
 <h1>{H.escape(c["title"])}</h1>
 <p class="lede">{H.escape(c["subtitle"])} {H.escape(c["summary"])}</p>
-<div class="dl"><a class="btn primary" data-umami-event="canvas_download" data-umami-event-canvas="{slug}" data-umami-event-file="canvas" data-umami-event-position="hero" href="/canvas/{slug}/{slug}-canvas.pdf" download>Download free (A3 PDF)</a>
+<div class="dl"><a class="btn primary" data-gate="{slug}" data-umami-event="canvas_download" data-umami-event-canvas="{slug}" data-umami-event-file="canvas" data-umami-event-position="hero" href="/canvas/{slug}/{slug}-canvas.pdf" download>Download free (A3 PDF)</a>
 <a class="btn ghost" data-umami-event="cta_click" data-umami-event-kind="canvas-pack" data-umami-event-position="hero" data-umami-event-canvas="{slug}" href="#pack">Get the clean version + full guide · £49</a></div>
 <div class="metaline">{"".join(f'<span class="pill">{H.escape(t)}</span>' for t in c["tags"])}<span class="pill">Free · watermarked</span><span class="pill">Pack · clean + 4K PNG</span></div>
 </div><div class="thumb"><img src="/assets/canvas-{slug}-thumb.png" alt="{H.escape(c["title"])} — preview" width="1400" height="990"></div></div></div></div>
@@ -166,7 +166,7 @@ def hub_html(D):
 <div class="canvas-list">{cards}</div></div></section>
 
 <section><div class="wrap"><div class="eyebrow">Get them</div><h2>Free, or the pack</h2>
-<div class="tiers"><div class="tier free"><div class="eyebrow">Free edition</div><h3>Every canvas, watermarked<span class="price">£0</span></h3><p>Complete prompts and layout, A3 PDF plus a two-page quick guide for each. Download from each canvas page. No email required.</p>
+<div class="tiers"><div class="tier free"><div class="eyebrow">Free edition</div><h3>Every canvas, watermarked<span class="price">£0</span></h3><p>Complete prompts and layout, A3 PDF plus a two-page quick guide for each. Download from each canvas page. Just your first name and email.</p>
 <ul class="clean"><li>All five canvases at A3</li><li>Quick guide for each</li><li>Free to run in your company and with clients</li></ul>
 <a class="btn ink" href="#canvases">Pick a canvas ↑</a></div>{pack_tier(D, None, "hub")}</div></div></section>
 
