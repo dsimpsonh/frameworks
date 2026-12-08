@@ -2,12 +2,37 @@
    Mark any link or button with data-gate="<resource-id>". After one sign-up
    the visitor is remembered in this browser and is not asked again. */
 (function () {
-  var ENDPOINT = 'https://systeme.io/embedded/47530378/subscription';
+  // One Systeme.io form per resource, so each form's Leads tab shows who wanted what.
+  var FORMS = {
+    'rediscovery-canvas': 47530699,
+    'empathy-canvas': 47530743,
+    'category-design-canvas': 47530747,
+    'user-story-evaluation-matrix': 47530749,
+    'ux-strategy-canvas': 47530754,
+    'ai-agent-design-canvas': 47530769
+  };
+  var DEFAULT_FORM = 47530699;
+  function endpoint(res) {
+    var base = String(res || '').replace(/-(pdf|md)$/, '');
+    return 'https://systeme.io/embedded/' + (FORMS[base] || DEFAULT_FORM) + '/subscription';
+  }
   var PRIVACY = 'https://dianasimpsonhernandez.com/privacy/';
   var KEY = 'dsh_gate_ok';
 
-  function ok() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
-  function remember() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  function who() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function remember(first, email) { try { localStorage.setItem(KEY, JSON.stringify({ f: first, e: email, r: [] })); } catch (e) {} }
+  function seen(res) { var w = who(); return !!(w && w.r && w.r.indexOf(res) > -1); }
+  function markSeen(res) { var w = who(); if (!w) return; w.r = w.r || []; if (w.r.indexOf(res) < 0) w.r.push(res); try { localStorage.setItem(KEY, JSON.stringify(w)); } catch (e) {} }
+  function sink() { var f = document.querySelector('iframe[name=dshg_sink]'); if (!f) { f = document.createElement('iframe'); f.name = 'dshg_sink'; f.title = 'sign-up'; f.style.display = 'none'; document.body.appendChild(f); } }
+  // Returning visitor: record this resource in its own Systeme form, silently.
+  function quietSubmit(res) {
+    var w = who(); if (!w || !w.e || seen(res)) return;
+    sink();
+    var f = document.createElement('form'); f.method = 'post'; f.action = endpoint(res); f.target = 'dshg_sink'; f.style.display = 'none';
+    [['email', w.e], ['first_name', w.f || '']].forEach(function (kv) { var i = document.createElement('input'); i.type = 'hidden'; i.name = kv[0]; i.value = kv[1]; f.appendChild(i); });
+    document.body.appendChild(f); f.submit(); setTimeout(function () { f.remove(); }, 4000);
+    markSeen(res);
+  }
   function track(name, data) { try { window.umami && umami.track(name, data); } catch (e) {} }
 
   var css = '' +
@@ -39,13 +64,13 @@
   var back, pending;
   function build() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-    var ifr = document.createElement('iframe'); ifr.name = 'dshg_sink'; ifr.title = 'sign-up'; ifr.style.display = 'none'; document.body.appendChild(ifr);
+    sink();
     back = document.createElement('div'); back.className = 'dshg-back'; back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-labelledby', 'dshg-t');
     back.innerHTML =
       '<div class="dshg"><button class="x" type="button" aria-label="Close">×</button>' +
       '<div class="body"><p class="eb">Free download</p><h2 id="dshg-t">One step to your <em>free download</em>.</h2>' +
       '<p class="s">Your download starts as soon as you sign up. You only do this once.</p>' +
-      '<form method="post" action="' + ENDPOINT + '" target="dshg_sink">' +
+      '<form method="post" action="" target="dshg_sink">' +
       '<label class="fl">First name<input type="text" name="first_name" autocomplete="given-name" placeholder="Your first name" required></label>' +
       '<label class="fl">Email<input type="email" name="email" autocomplete="email" placeholder="you@studio.com" required></label>' +
       '<label class="consent"><input type="checkbox" required> <span>Yes, give me the download and send me occasional notes from Diana on design, AI and new tools. Unsubscribe in one click, any time. How your details are used: <a href="' + PRIVACY + '" target="_blank" rel="noopener">privacy notice</a>.</span></label>' +
@@ -55,7 +80,9 @@
     back.addEventListener('click', function (e) { if (e.target === back) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && back.classList.contains('on')) close(); });
     back.querySelector('form').addEventListener('submit', function () {
-      remember();
+      var fm = back.querySelector('form');
+      remember(fm.first_name.value, fm.email.value);
+      markSeen(pending && pending.res);
       track('gate_signup', { resource: pending && pending.res });
       var go = pending; close();
       setTimeout(function () { if (go) go.run(); }, 260);
@@ -64,6 +91,7 @@
   function open(res, run) {
     if (!back) build();
     pending = { res: res, run: run };
+    back.querySelector('form').action = endpoint(res);
     back.style.display = 'flex'; requestAnimationFrame(function () { back.classList.add('on'); });
     var f = back.querySelector('input[name=first_name]'); f && setTimeout(function () { f.focus(); }, 60);
     track('gate_open', { resource: res });
@@ -77,7 +105,8 @@
   }
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-gate]');
-    if (!el || el.hasAttribute('data-gate-pass') || ok()) return;
+    if (!el || el.hasAttribute('data-gate-pass')) return;
+    if (who()) { quietSubmit(el.getAttribute('data-gate')); return; }
     e.preventDefault(); e.stopImmediatePropagation();
     open(el.getAttribute('data-gate'), function () { proceed(el); });
   }, true);
