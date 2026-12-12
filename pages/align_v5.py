@@ -113,18 +113,12 @@ CHANNEL_CARDS = '''    <div class="writing-grid">
         <h4>Essays, papers, the 2012 RCA dissertation and a book.</h4>
         <p>Everything published, in one place on the main site.</p>
       </a>
-      <a href="https://github.com/dsimpsonh" class="writing-card fade-up" data-umami-event="channel_click" data-umami-event-channel="github" data-umami-event-position="library" target="_blank" rel="noopener">
-        <span class="eyebrow">GitHub</span>
-        <h4>The library itself, versioned and forkable.</h4>
-        <p>Every page here is open source.</p>
-      </a>
     </div>'''
 
 FOOTER_CHANNELS = '''        <h4>Channels</h4>
         <ul>
           <li><a href="https://dianasimpsonhernandez.substack.com">Substack</a></li>
           <li><a href="https://linkedin.com/in/dianasimpson">LinkedIn</a></li>
-          <li><a href="https://github.com/dsimpsonh">GitHub</a></li>
         </ul>'''
 
 # ── 2. style: v1 → v2 palette, fonts, chrome ────────────────────────────────────────────────────────────────
